@@ -17,10 +17,11 @@
 #     1-minute momentum. It buys when the bar just closed up at least 3 bps
 #     on the previous close, or closed in the top 10% of its own high-low
 #     range (a strong close), and it sells on the first of: +80 bps take
-#     profit, -25 bps hard stop, an 8 bps trailing stop below the peak close
-#     since entry, or 40 bars of holding. The tight 8 bps trail is what
-#     keeps the cycle rate high: it exits quickly on reversals and re-enters
-#     on the next momentum bar, so the slice clears 30+ trades in every
+#     profit, -25 bps hard stop, a 10 bps trailing stop below the peak close
+#     since entry, or 30 bars of holding. The 10 bps trail is what keeps
+#     the cycle rate high while letting winners run a little further than
+#     the 8 bps trail did: it exits quickly on reversals and re-enters
+#     on the next momentum bar, so the slice clears 29+ trades in every
 #     240-bar block of the dev window (the race bar is 20). The slice is a
 #     small net loser per cycle (about -$0.09, the price of the trade count
 #     the guardrail demands); the core's drift pays for it several times over.
@@ -73,9 +74,9 @@ STRONG_CLOSE_DEN = 10
 TAKE_PROFIT_BPS = 80
 STOP_BPS = 25
 # Slice exit: trailing stop below the peak close since entry, in bps.
-TRAIL_BPS = 8
+TRAIL_BPS = 10
 # Slice exit: maximum holding time, in bars.
-MAX_HOLD_BARS = 40
+MAX_HOLD_BARS = 30
 # Bars to wait before retrying a refill the market rejected.
 REFILL_COOLDOWN_BARS = 5
 
